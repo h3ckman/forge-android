@@ -1,0 +1,24 @@
+# Gradle and Android Studio
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Signing and secrets: never committed
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# macOS
+.DS_Store

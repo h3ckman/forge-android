@@ -1,0 +1,34 @@
+# Architecture (planned)
+
+_Status: proposed, 2026-12-09. Nothing here is decided until the Android kickoff, after Forge 1.0 on iOS (D-29). The source for everything shared is `forge` `docs/platforms.md`; this page only says how the Android app would use it. Spike S13 (`forge` `docs/roadmap.md`) decides the open choices._
+
+## Stack (proposed)
+- **Kotlin, Jetpack Compose, Material 3** (adaptive scaffolds). Coroutines and Flow for state.
+- **Device floor (proposed in `forge`):** flagship-class chips from 2023 on with at least 8 GB of RAM. Measured with the shared slicing fixtures before it's final.
+- **Build:** Gradle with version catalogs; one app module plus feature and core modules once there's code.
+
+## What comes from where
+| Need | Source | How |
+|---|---|---|
+| Design tokens (colors, spacing, type roles, motion, layout classes, G-code feature colors) | `forge` `design/tokens/` (DTCG JSON) | Generated into Kotlin from a tagged `forge` release |
+| Domain icons (nozzle, bed, spool, layers…) | `forge` `design/icons/` (SVG) | Exported as vector drawables; generic chrome uses Material Symbols |
+| Strings | The String Catalog (in `forge-ios` now, moving to `forge`) | Exported to `strings.xml` per language |
+| File formats (`forge.json`, `slice.json`, hardware snapshots) | `forge` `spec/` (JSON Schemas + examples) | Kotlin models validated against the same examples in tests |
+| Domain logic (`ForgeCore`, `PrinterKit` / Moonraker client, `ProjectFormat`) | `forge`'s portable Swift packages | **Option A:** the same Swift packages through the Swift SDK for Android (swift-java/JNI). **Option B:** Kotlin ports that pass the shared test vectors. Spike S13 decides |
+| Slicing | SlicerKit engines (OrcaSlicer first) | Per-ABI `.so` files (arm64-v8a; x86_64 for the emulator) behind the same C interface (`abi/sk_engine.h`), built with 16 KB page alignment, which Google Play requires for apps targeting Android 15 and later. SlicerKit M4 |
+| 3D canvas and G-code preview | Same preview data and feature-color tokens | A native renderer (Filament or Vulkan); same camera and gesture spec as iOS |
+| Printer | Any Klipper + Moonraker (D-36) | Moonraker JSON-RPC over WebSocket, uploads with checksum; recorded Moonraker traffic from `forge` as test fixtures |
+
+## Android-specific
+- **Long slices:** the engine runs in a separate process (`android:process`), so an engine crash or a memory kill doesn't take the UI down; user-started slices run as a foreground service with a progress notification.
+- **Projects storage:** the Storage Access Framework for a folder the person picks (the Android counterpart of iOS's security-scoped bookmark), with an app-private fallback. Never moves, renames, or deletes the person's files (D-12).
+- **Scanning:** no Object Capture on Android; options (ARCore depth, photo capture with reconstruction on the hub or a computer) are open and decided with Phase 4's results on iOS.
+- **On-device design help:** Gemini Nano through Android's on-device AI APIs is the counterpart of Apple's Foundation Models; templates and parameters (`DesignKit`'s schemas) are shared. Open.
+- **Secrets:** Android Keystore for the Moonraker API key; no catalogue or model API keys in the app.
+
+## Open questions (for the Android kickoff)
+1. Swift SDK for Android for the portable logic, or Kotlin ports (S13)?
+2. Search as a destination or a search bar (`docs/app-structure.md`)?
+3. Minimum Android version and device floor, from measurements.
+4. Scanning approach on Android.
+5. Distribution: Play Store, F-Droid, or direct APKs (AGPL source availability either way).

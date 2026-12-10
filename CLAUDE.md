@@ -1,0 +1,25 @@
+# CLAUDE.md — forge-android
+
+Instructions for Claude Code in the Android app repo. The plan for every Forge repo lives in `../forge/docs/`; this file covers what's specific to Android.
+
+## Status
+Planned, after Forge 1.0 on iOS (D-29). **No Android code before the Android kickoff.** Until then this repo holds docs only; keep them in step with `forge` and `forge-ios` when shared decisions change.
+
+## Start of every session
+- Start here and add the platform repo: `claude --add-dir ../forge` (plus `../forge-ios` to compare screens, `../SlicerKit` for engine work), with `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`.
+- Run `/kickoff` from `forge` (`../forge/.claude/skills/kickoff/SKILL.md`).
+- Read first: `../forge/docs/decisions/README.md` (D-29, D-33, D-35, D-36), `../forge/docs/platforms.md`, `docs/app-structure.md`, `docs/architecture.md`.
+
+## Working agreements
+- **Use as much or as little as you want (D-36):** each destination and feature works alone and in any combination; no printer needed for Discover, slicing, or scanning; any Klipper + Moonraker works. Test every feature with the others absent.
+- **Native on Android, same product (D-29):** Compose and Material 3 components, navigation, gestures, and system surfaces; the same sections, words, flows, files, tokens, and slicing results as iOS. Generic chrome uses Material Symbols; domain icons come from `forge`'s `design/icons/`.
+- **Layout by window size class** (compact / medium / expanded / large, the same dp breakpoints as iOS), never by device type.
+- **Shared things change in `forge` first:** schemas, tokens, strings, the Moonraker client's behavior. Then this app moves its pin.
+- **Decisions, roadmap, session log** are kept in `forge`: update the decision files in `../forge/docs/decisions/`, tick `../forge/docs/roadmap.md`, and add an entry to the month's log in `../forge/docs/log/` at the end of every session.
+- **Ask Alex before:** anything that moves the printer or starts a print, editing printer config on the real printer, flashing firmware, spending on paid APIs, creating repos, publishing releases or store builds, or contacting upstream maintainers.
+
+## Hard constraints
+- **License:** AGPL-3.0 (the app will link SlicerKit's AGPL engines), public repo.
+- **Commits carry no Claude attribution:** no `Co-Authored-By: Claude` trailer or similar lines in commit messages or PR descriptions (Alex, 2026-12-09).
+- **Public-repo hygiene:** never commit secrets (API keys, keystores, `google-services.json` with keys, Moonraker keys), signing configs, or personal network details (tailnet names, LAN ranges, IPs).
+- **Units/axes:** millimeters and Z-up internally.
