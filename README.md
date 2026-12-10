@@ -30,5 +30,8 @@ Details: [`docs/app-structure.md`](docs/app-structure.md). How it's built: [`doc
 
 When this app starts, the shared pieces (portable Swift packages, schemas, tokens, strings) move out of `forge-ios` into `forge` or their own repos, and both apps pin tagged releases; slicing comes from SlicerKit's Android AAR. No submodules (D-35).
 
+## Contributing
+Ideas and corrections to the plan are welcome as issues. Outside contributions take the Forge CLA: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## License
 [AGPL-3.0](LICENSE), like the iOS app, because it will link slicing engines built on libslic3r. Shared packages keep their own licenses (MPL-2.0). The Forge name and logo aren't licensed. Details: D-23 in `forge/docs/decisions/`.
