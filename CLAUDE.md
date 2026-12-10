@@ -22,6 +22,7 @@ Planned, after Forge 1.0 on iOS (D-29). **No Android code before the Android kic
 - **Ask Alex before:** anything that moves the printer or starts a print, editing printer config on the real printer, flashing firmware, spending on paid APIs, creating repos, publishing releases or store builds, or contacting upstream maintainers.
 
 ## Hard constraints
+- **Commercial option (D-38):** this app might be sold later (never SlicerKit); outside contributions need the CLA (D-23).
 - **License (D-23):** AGPL-3.0 (the app will link SlicerKit's AGPL engines), public repo. Check the license of every new dependency, snippet, asset, or model against D-23 before it lands; every source file starts with its SPDX line.
 - **Commits carry no Claude attribution:** no `Co-Authored-By: Claude` trailer or similar lines in commit messages or PR descriptions (Alex, 2026-12-09).
 - **Public-repo hygiene:** never commit secrets (API keys, keystores, `google-services.json` with keys, Moonraker keys), signing configs, or personal network details (tailnet names, LAN ranges, IPs).
