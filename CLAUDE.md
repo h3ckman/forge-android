@@ -13,8 +13,10 @@ Planned, after Forge 1.0 on iOS (D-29). **No Android code before the Android kic
 ## Working agreements
 - **Use as much or as little as you want (D-36):** each destination and feature works alone and in any combination; no printer needed for Discover, slicing, or scanning; any Klipper + Moonraker works. Test every feature with the others absent.
 - **Native on Android, same product (D-29):** Compose and Material 3 components, navigation, gestures, and system surfaces; the same sections, words, flows, files, tokens, and slicing results as iOS. Generic chrome uses Material Symbols; domain icons come from `forge`'s `design/icons/`.
+- **Look around before designing:** before a screen or control, review how other apps handle it on the web and mobile (including the Android versions of Mobileraker, OctoApp, Bambu Handy) and record what we take in `../forge/docs/research/ux-landscape.md`.
 - **Layout by window size class** (compact / medium / expanded / large, the same dp breakpoints as iOS), never by device type.
 - **Shared things change in `forge` first:** schemas, tokens, strings, the Moonraker client's behavior. Then this app moves its pin.
+- **Keep the repos in sync:** when a change here affects another repo (forge, forge-ios, forge-android, SlicerKit: docs, decisions, paths, shared settings), update that repo in the same session and say so in forge's `docs/log/`.
 - **Decisions, roadmap, session log** are kept in `forge`: update the decision files in `../forge/docs/decisions/`, tick `../forge/docs/roadmap.md`, and add an entry to the month's log in `../forge/docs/log/` at the end of every session.
 - **Ask Alex before:** anything that moves the printer or starts a print, editing printer config on the real printer, flashing firmware, spending on paid APIs, creating repos, publishing releases or store builds, or contacting upstream maintainers.
 
