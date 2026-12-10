@@ -23,12 +23,12 @@ Details: [`docs/app-structure.md`](docs/app-structure.md). How it's built: [`doc
 
 | Repo | Holds |
 |---|---|
-| [forge](https://github.com/h3ckman/forge) | The plan for every app, file formats (`spec/`), design tokens and icons, portable Swift packages, the Raspberry Pi setup, the optional hub |
-| [forge-ios](https://github.com/h3ckman/forge-ios) | The iPhone and iPad app (built first) |
+| [forge](https://github.com/h3ckman/forge) | The plan for every app, the Raspberry Pi setup, the optional hub |
+| [forge-ios](https://github.com/h3ckman/forge-ios) | The iPhone and iPad app (built first), with the portable Swift packages, file-format schemas, and design tokens for now |
 | **forge-android** (this repo) | The Android app |
 | [SlicerKit](https://github.com/h3ckman/SlicerKit) | Slicing engines (OrcaSlicer, later PrusaSlicer) behind one interface; Android builds come with its later milestones |
 
-This app will depend on tagged releases of `forge` (generated tokens, schemas, strings) and of SlicerKit's Android engine builds. No submodules (D-35).
+When this app starts, the shared pieces (portable Swift packages, schemas, tokens, strings) move out of `forge-ios` into `forge` or their own repos, and both apps pin tagged releases; slicing comes from SlicerKit's Android builds. No submodules (D-35).
 
 ## License
-AGPL-3.0, like the iOS app, because it will link slicing engines built on libslic3r. The license file comes with the first code.
+[AGPL-3.0](LICENSE), like the iOS app, because it will link slicing engines built on libslic3r. Shared packages keep their own licenses (MPL-2.0). The Forge name and logo aren't licensed. Details: D-23 in `forge/docs/decisions/`.

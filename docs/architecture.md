@@ -10,11 +10,11 @@ _Status: proposed, 2026-12-09. Nothing here is decided until the Android kickoff
 ## What comes from where
 | Need | Source | How |
 |---|---|---|
-| Design tokens (colors, spacing, type roles, motion, layout classes, G-code feature colors) | `forge` `design/tokens/` (DTCG JSON) | Generated into Kotlin from a tagged `forge` release |
-| Domain icons (nozzle, bed, spool, layers…) | `forge` `design/icons/` (SVG) | Exported as vector drawables; generic chrome uses Material Symbols |
+| Design tokens (colors, spacing, type roles, motion, layout classes, G-code feature colors) | `design/tokens/` (DTCG JSON; in `forge-ios` today, moving with the shared pieces) | Generated into Kotlin from a tagged release |
+| Domain icons (nozzle, bed, spool, layers…) | `design/icons/` (SVG; same) | Exported as vector drawables; generic chrome uses Material Symbols |
 | Strings | The String Catalog (in `forge-ios` now, moving to `forge`) | Exported to `strings.xml` per language |
-| File formats (`forge.json`, `slice.json`, hardware snapshots) | `forge` `spec/` (JSON Schemas + examples) | Kotlin models validated against the same examples in tests |
-| Domain logic (`ForgeCore`, `PrinterKit` / Moonraker client, `ProjectFormat`) | `forge`'s portable Swift packages | **Option A:** the same Swift packages through the Swift SDK for Android (swift-java/JNI). **Option B:** Kotlin ports that pass the shared test vectors. Spike S13 decides |
+| File formats (`forge.json`, `slice.json`, hardware snapshots) | `spec/` (JSON Schemas + examples; in `forge-ios` today, moving to `forge` when Android starts, D-35) | Kotlin models validated against the same examples in tests |
+| Domain logic (`ForgeCore`, `PrinterKit` / Moonraker client, `ProjectFormat`) | The portable Swift packages (in `forge-ios/Packages/` today; PrinterKit becomes its own library) | **Option A:** the same Swift packages through the Swift SDK for Android (swift-java/JNI). **Option B:** Kotlin ports that pass the shared test vectors. Spike S13 decides |
 | Slicing | SlicerKit engines (OrcaSlicer first) | Per-ABI `.so` files (arm64-v8a; x86_64 for the emulator) behind the same C interface (`abi/sk_engine.h`), built with 16 KB page alignment, which Google Play requires for apps targeting Android 15 and later. SlicerKit M4 |
 | 3D canvas and G-code preview | Same preview data and feature-color tokens | A native renderer (Filament or Vulkan); same camera and gesture spec as iOS |
 | Printer | Any Klipper + Moonraker (D-36) | Moonraker JSON-RPC over WebSocket, uploads with checksum; recorded Moonraker traffic from `forge` as test fixtures |
