@@ -3,19 +3,19 @@
 Instructions for Claude Code in the Android app repo. The plan for every Forge repo lives in `../forge/docs/`; this file covers what's specific to Android.
 
 ## Status
-Planned, after Forge 1.0 on iOS (D-29). **No Android code before the Android kickoff.** Until then this repo holds docs only; keep them in step with `forge` and `forge-ios` when shared decisions change.
+Planned, after Forge 1.0 on iOS (D-29; the order is re-checked at G1, D-29's 2026-12-10 update). The engine comes first, as SlicerKit's Android AAR right after G1 (D-40), built in SlicerKit, not here. **No Android code before the Android kickoff.** Until then this repo holds docs only; keep them in step with `forge` and `forge-ios` when shared decisions change.
 
 ## Start of every session
 - Start here and add the platform repo: `claude --add-dir ../forge` (plus `../forge-ios` to compare screens, `../SlicerKit` for engine work), with `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`.
 - Run `/kickoff` from `forge` (`../forge/.claude/skills/kickoff/SKILL.md`).
-- Read first: `../forge/docs/decisions/README.md` (D-29, D-33, D-35, D-36), `../forge/docs/platforms.md`, `docs/app-structure.md`, `docs/architecture.md`.
+- Read first: `../forge/docs/decisions/README.md` (D-29, D-33, D-35, D-36, D-39, D-40), `../forge/docs/platforms.md`, `docs/app-structure.md`, `docs/architecture.md`.
 
 ## Working agreements
-- **Use as much or as little as you want (D-36):** each destination and feature works alone and in any combination; no printer needed for Discover, slicing, or scanning; any Klipper + Moonraker works. Test every feature with the others absent.
+- **Use as much or as little as you want (D-36):** each destination and feature works alone and in any combination; no printer needed for Discover, slicing, or scanning; printers come through connectors and capabilities (D-39), including USB serial over OTG, and a Pi with Klipper is never required. Test every feature with the others absent.
 - **Native on Android, same product (D-29):** Compose and Material 3 components, navigation, gestures, and system surfaces; the same sections, words, flows, files, tokens, and slicing results as iOS. Generic chrome uses Material Symbols; domain icons come from the shared `design/icons/` (in `forge-ios` until Android starts).
 - **Look around before designing:** before a screen or control, review how other apps handle it on the web and mobile (including the Android versions of Mobileraker, OctoApp, Bambu Handy) and record what we take in `../forge/docs/research/ux-landscape.md`.
 - **Layout by window size class** (compact / medium / expanded / large, the same dp breakpoints as iOS), never by device type.
-- **Shared things change at their source first:** schemas, tokens, strings, the Moonraker client's behavior (in `forge-ios` today; `forge` or their own repos once Android starts, D-35). Then this app moves its pin.
+- **Shared things change at their source first:** schemas, tokens, strings, PrinterKit's connectors and conformance kit (in `forge-ios` today; `forge` or their own repos once Android starts, D-35). Then this app moves its pin.
 - **Track the work in GitHub (D-37, `forge` `docs/guides/github.md`):** every chunk of work has an issue in the repo where it lands (template, labels, milestone, the "Forge" Project), opened or found before the work starts. Commit messages reference it (`Refs h3ckman/<repo>#N`; `Fixes …` when it's done), the log entry and any decision link it, and it closes with a short outcome comment. Commits, issues, docs, and the log tell the same story. Do it with `~/Development/forge/tools/github/track.py` (open, start, note, close); Claude's `track-work` skill has the steps and the formats.
 - **Keep the repos in sync:** when a change here affects another repo (forge, forge-ios, forge-android, SlicerKit: docs, decisions, paths, shared settings), update that repo in the same session and say so in forge's `docs/log/`.
 - **Decisions, roadmap, session log** are kept in `forge`: update the decision files in `../forge/docs/decisions/`, tick `../forge/docs/roadmap.md`, and add an entry to the month's log in `../forge/docs/log/` at the end of every session.

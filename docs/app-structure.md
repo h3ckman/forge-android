@@ -16,7 +16,7 @@ Every destination works without the others being set up. Discover, Create, and P
 | **Discover** | Saved + import from a link or the share sheet (1) · Featured with fit and time estimates (after 2b) · Originals (5) · cross-site search (after 1.0) |
 | **Create** | Import (1) · Scan (4) · Describe (5) |
 | **Projects** | Browse + import (1) · Slice (2b) |
-| **Printer** | Phase 1 |
+| **Printer** | Phase 1; sections follow the connector's capabilities, down to "export only" (D-39) |
 | **Search** | Projects only (1) · plus Discover (after Featured) |
 
 ## Platform differences (native on purpose)
