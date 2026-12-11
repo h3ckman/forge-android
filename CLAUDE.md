@@ -27,3 +27,5 @@ Planned, after Forge 1.0 on iOS (D-29; the order is re-checked at G1, D-29's 202
 - **Commits carry no Claude attribution:** no `Co-Authored-By: Claude` trailer or similar lines in commit messages or PR descriptions (Alex, 2026-12-09).
 - **Public-repo hygiene:** never commit secrets (API keys, keystores, `google-services.json` with keys, Moonraker keys), signing configs, or personal network details (tailnet names, LAN ranges, IPs).
 - **Units/axes:** millimeters and Z-up internally.
+
+- **Comments in code say how it is and why, or nothing.** No history, status, plans or "changed from X" notes in functional code: those belong in commits, issues, `docs/plans/`, logs and decisions. A comment may link the issue or decision that explains a non-obvious *why*.
