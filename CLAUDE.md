@@ -20,7 +20,8 @@ Planned, after Forge 1.0 on iOS (D-29; the order is re-checked at G1, D-29's 202
 - **Keep the repos in sync:** when a change here affects another repo (forge, forge-ios, forge-android, SlicerKit, ViewportKit: docs, decisions, paths, shared settings), update that repo in the same session and say so in forge's `docs/log/`.
 - **Decisions** are kept in `forge` (`../forge/docs/decisions/`). This repo's next work is in `docs/roadmap.md` (forge's roadmap holds the cross-repo gates); add an entry to the month's `docs/log/<yyyy-mm>.md` at the end of every session, and to forge's log when the change crosses repos. Docs follow forge's layout and templates (D-46, `../forge/docs/README.md`).
 - **Docs pass:** End every session with a docs pass on what you touched (D-46): status lines, links, the log entry, finished plans to `docs/plans/done/`.
-- **Ask Alex before:** anything that moves the printer or starts a print, editing printer config on the real printer, flashing firmware, spending on paid APIs, creating repos, publishing releases or store builds, or contacting upstream maintainers.
+- **Releases (Alex, 2026-12-11):** library and asset releases are routine: SlicerKit, ViewportKit, OrcaCore cores, engine and Rust binaries, the AI model and other GitHub release assets. Publish them without asking once their tests pass. Ask Alex before anything that ships an app to the public: App Store, TestFlight or Google Play builds and submissions, store listings, public app downloads, and announcements.
+- **Ask Alex before:** anything that moves the printer or starts a print, editing printer config on the real printer, flashing firmware, spending on paid APIs, creating repos, Google Play builds or submissions (library releases are routine, see Releases), or contacting upstream maintainers.
 
 ## Hard constraints
 - **Commercial option (D-38):** this app might be sold later (never SlicerKit); outside contributions need the CLA (D-23).
