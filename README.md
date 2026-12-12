@@ -1,8 +1,8 @@
-# Forge for Android
+# Thingforge for Android
 
-The Android app of [Forge](https://github.com/h3ckman/forge): find a model, or scan or describe one; slice it on the device; print it on your printer at home or away; and keep a record of every version.
+The Android app of **[Thingforge](https://thingforge.app)** ("Thingforge: Make It Real"), built on [Forge](https://github.com/h3ckman/forge), the project's internal name for its repos and packages (forge D-58): find a model, or scan or describe one; slice it on the device; print it on your printer at home or away; and keep a record of every version.
 
-> **Status: planned, after Forge 1.0 on iPhone and iPad.** No code yet. This repo holds the plan for the Android app so that the iOS work stays port-friendly (decision D-29 in `forge/docs/decisions/README.md`). Everything here is a proposal until the Android kickoff.
+> **Status: planned, after Thingforge 1.0 on iPhone and iPad.** No code yet. This repo holds the plan for the Android app so that the iOS work stays port-friendly (decision D-29 in `forge/docs/decisions/README.md`). Everything here is a proposal until the Android kickoff.
 
 **Use as much or as little as you want.** Like the iOS app, each part works on its own: only browse models, only scan, only slice, only control the printer, or any mix. No printer is needed to start (D-36). Printers connect through connectors (D-39): export for any printer, Moonraker, OctoPrint and others over the network, and USB serial for older printers with no network; a Raspberry Pi with Klipper is an upgrade, not a requirement.
 
@@ -11,7 +11,7 @@ Jetpack Compose with Material 3, so it feels like an Android app, not an iPhone 
 
 | Destination | For |
 |---|---|
-| Discover | Finding something to print: Featured, Forge Originals, Saved, import from a link |
+| Discover | Finding something to print: Featured, Thingforge Originals, Saved, import from a link |
 | Create | Making something: import, scan, describe a part |
 | Projects | Your projects: iterations, slices, print records |
 | Printer | Live status, webcam, controls, tunes, files |
@@ -34,4 +34,4 @@ When this app starts, the shared pieces (portable Swift packages, schemas, token
 Ideas and corrections to the plan are welcome as issues. Outside contributions take the Forge CLA: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
-[AGPL-3.0](LICENSE), like the iOS app, because it will link slicing engines built on libslic3r. Shared packages keep their own licenses (MPL-2.0). The Forge name and logo aren't licensed. Details: D-23 in `forge/docs/decisions/`.
+[AGPL-3.0](LICENSE), like the iOS app, because it will link slicing engines built on libslic3r. Shared packages keep their own licenses (MPL-2.0). The Thingforge and Forge names and the Thingforge icon aren't licensed. Details: D-23 in `forge/docs/decisions/`.
