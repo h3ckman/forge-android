@@ -1,9 +1,9 @@
 # CLAUDE.md — forge-android
 
-Instructions for Claude Code in the Android app repo. The plan for every Forge repo lives in `../forge/docs/`; this file covers what's specific to Android.
+Instructions for Claude Code in the Android app repo. The plan for every Thingforge repo lives in `../forge/docs/`; this file covers what's specific to Android.
 
 ## Status
-Planned, after Forge 1.0 on iOS (D-29; the order is re-checked at G1, D-29's 2026-12-10 update). The engine comes first, as SlicerKit's Android AAR right after G1 (D-40), built in SlicerKit, not here. **No Android code before the Android kickoff.** Until then this repo holds docs only; keep them in step with `forge` and `forge-ios` when shared decisions change.
+Planned, after Thingforge 1.0 on iOS (D-29; the order is re-checked at G1, D-29's 2026-12-10 update). The engine comes first, as SlicerKit's Android AAR right after G1 (D-40), built in SlicerKit, not here. **No Android code before the Android kickoff.** Until then this repo holds docs only; keep them in step with `forge` and `forge-ios` when shared decisions change.
 
 ## Start of every session
 - Start here and add the platform repo: `claude --add-dir ../forge` (plus `../forge-ios` to compare screens, `../SlicerKit` for engine work), with `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`.
