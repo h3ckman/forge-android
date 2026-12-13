@@ -8,6 +8,5 @@ The Android app's docs. The plan for every Forge repo, the decisions (D-nn), and
 | [`architecture.md`](architecture.md) | Proposed stack, what comes from `forge`, `forge-ios` and SlicerKit, open questions |
 | [`roadmap.md`](roadmap.md) | This repo's next work; the cross-repo gates are in forge's roadmap |
 | [`plans/`](plans/README.md) | Plans for work spanning sessions; finished ones in `plans/done/` |
-| [`log/`](log/) | Session entries, one file per month, newest first |
 
 No `decisions/` yet: shared decisions are forge's; this repo adds its own only when it needs them.
