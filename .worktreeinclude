@@ -1,0 +1,4 @@
+# Ignored local files copied into every new worktree Claude Code creates.
+# Only files .gitignore already ignores are copied.
+local.properties
+.env
