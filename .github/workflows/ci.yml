@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# forge-android's checks on Linux, on pull requests and pushes to main (forge D-70: ci.yml holds every
+# Linux check; new jobs go here, not into a new file):
+# - release-note: the release-note check (forge D-57), from forge's reusable release-note.yml at
+#   @kit-v1; required on main as "release-note / check", so its job id stays.
+# - docs: the docs check (forge D-46) and the kit check, from this repo's own pinned copy of the
+#   check (forge D-66), which kit releases update.
+# Every job runs on a body edit too: a job skipped there would show as "skipping" in place of its last
+# result, hiding a failure. They're small Linux jobs.
+name: CI
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release-note:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: write   # the note: label
+      issues: write          # labels are set through the issues API
+    uses: h3ckman/forge/.github/workflows/release-note.yml@kit-v1
+    with:
+      tools-ref: kit-v1
+
+  docs:
+    name: docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Docs and kit checks
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE" ]; then scripts/check.sh --only docs,kit --base "origin/$BASE"; else scripts/check.sh --only docs,kit --all; fi
