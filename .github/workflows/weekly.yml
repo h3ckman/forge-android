@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# The kit's weekly run (forge docs/guides/weekly-run.md).
+name: Weekly
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"   # Mondays at 05:23 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  weekly:
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+      vulnerability-alerts: read   # Dependabot alerts, read with this run's own token
+    uses: h3ckman/forge/.github/workflows/weekly-run.yml@kit-v1
+    with:
+      tools-ref: kit-v1

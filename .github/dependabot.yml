@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Version updates for this repo's dependencies (forge docs/plans/kit-1-4-0.md, .claude/rules/dependencies.md):
+# weekly, all in one PR, each release at least seven days old. Only GitHub Actions exist here until
+# the Android app starts; its Gradle ecosystem is added then.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
