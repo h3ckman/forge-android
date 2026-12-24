@@ -5,8 +5,15 @@
 #   @kit-v1; required on main as "release-note / check", so its job id stays.
 # - docs: the docs check (forge D-46) and the kit check, from this repo's own pinned copy of the
 #   check (forge D-66), which kit releases update.
-# Every job runs on a body edit too: a job skipped there would show as "skipping" in place of its last
-# result, hiding a failure. They're small Linux jobs.
+# Pull request edits (the "edited" activity type) come in two kinds:
+# - a title or description edit runs only release-note, the one job that reads them; every other job
+#   is skipped. A skipped job reports success and replaces that job's earlier result on the commit,
+#   so a skipped job must never be a required check: release-note / check, the only one on main, always
+#   runs. The other jobs' earlier results show as skipped after such an edit; they never gated a merge
+#   (Alex, 2026-12-23, h3ckman/forge#377).
+# - a change of base branch (github.event.changes.base is set) runs everything, since the merge commit
+#   CI tests changed.
+# A title or description edit runs in its own concurrency group, so it never cancels a run testing code.
 name: CI
 
 on:
@@ -18,7 +25,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}${{ github.event.action == 'edited' && github.event.changes.base == null && '-edit' || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
@@ -38,6 +45,7 @@ jobs:
 
   docs:
     name: docs
+    if: ${{ !(github.event.action == 'edited' && github.event.changes.base == null) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
