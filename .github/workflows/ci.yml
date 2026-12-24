@@ -93,13 +93,22 @@ jobs:
       # check.sh skips a check whose tool is missing; in CI that would hide a check, so a skip fails.
       - name: Docs, kit, secrets, json, shell, workflows and python checks
         env:
-          BASE: ${{ github.base_ref }}
+          # A pull request's base branch, or the commit a push to main started from.
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
         run: |
-          out="$RUNNER_TEMP/check.out"
-          if [ -n "$BASE" ]; then scripts/check.sh --only "$CHECKS" --base "origin/$BASE" | tee "$out"; else scripts/check.sh --only "$CHECKS" --all | tee "$out"; fi
-          if grep -q '^skip ' "$out"; then echo "::error::A check was skipped; CI installs every tool it needs."; exit 1; fi
+          if [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ]; then
+            echo "::error::no base to compare with (a push that created the branch); expected a pull request's base or the push's before commit"
+            exit 1
+          fi
+          scripts/check.sh --only "$CHECKS" --base "$BASE" | tee "$RUNNER_TEMP/check.out"
+          status=${PIPESTATUS[0]}
+          if grep -q '^skip ' "$RUNNER_TEMP/check.out"; then
+            echo "::error::a cheap check was skipped; every one must run in CI"
+            exit 1
+          fi
           # check.sh falls back to uncommitted changes when it can't find the base: in CI that's nothing.
           if grep -q 'not found, so only uncommitted changes are checked' "$RUNNER_TEMP/check.out"; then
             echo "::error::the base $BASE wasn't found, so nothing was checked"
             exit 1
           fi
+          exit "$status"
