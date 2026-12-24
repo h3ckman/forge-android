@@ -13,7 +13,10 @@
 # The other jobs' earlier results show as skipped after an edit; none of them gates a merge (Alex,
 # 2026-12-23, h3ckman/forge#377). Changing the base branch is also an edited event, with changes.base
 # set: everything runs, since the merge commit under test changed. Edits get their own concurrency
-# group, so an edit never cancels a run that's testing code.
+# group, so an edit never cancels a run that's testing code; the release-note job has a group of its
+# own across runs, so the newest event's check replaces an older one still pending. A run whose
+# release-note job lost to a newer run shows as cancelled even when its other jobs passed; the
+# required check reads the newest result (h3ckman/forge#377).
 name: CI
 
 on:
@@ -35,6 +38,11 @@ defaults:
 jobs:
   release-note:
     if: github.event_name == 'pull_request'
+    # Across runs: the newest event's check replaces one still pending from an older event, whose
+    # payload holds an older title and description.
+    concurrency:
+      group: ci-release-note-${{ github.ref }}
+      cancel-in-progress: true
     permissions:
       contents: read
       pull-requests: write   # the note: label
@@ -90,3 +98,8 @@ jobs:
           out="$RUNNER_TEMP/check.out"
           if [ -n "$BASE" ]; then scripts/check.sh --only "$CHECKS" --base "origin/$BASE" | tee "$out"; else scripts/check.sh --only "$CHECKS" --all | tee "$out"; fi
           if grep -q '^skip ' "$out"; then echo "::error::A check was skipped; CI installs every tool it needs."; exit 1; fi
+          # check.sh falls back to uncommitted changes when it can't find the base: in CI that's nothing.
+          if grep -q 'not found, so only uncommitted changes are checked' "$RUNNER_TEMP/check.out"; then
+            echo "::error::the base $BASE wasn't found, so nothing was checked"
+            exit 1
+          fi
